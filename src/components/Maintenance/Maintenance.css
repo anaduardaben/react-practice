@@ -1,0 +1,32 @@
+.maintenance {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  padding-bottom: 50px;
+}
+.maintenance-bar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background-color: yellow;
+  text-align: center;
+}
+.maintenance-card {
+  position: relative;
+  background: white;
+  padding: 2rem;
+  border-radius: 8px;
+  width: 300px;
+  padding-bottom: 50px;
+}
+.maintenance-badge {
+  position: absolute;
+  top: 0;
+  right: 0;
+  background-color: green;
+  color: white;
+  padding: 5px;
+  border-radius: 5px;
+}

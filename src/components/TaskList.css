@@ -1,0 +1,32 @@
+.tasklist {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding: 1rem;
+  text-align: center;
+}
+
+.task__row {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 26px;
+  .task__icon {
+    margin-right: 0.5rem;
+  }
+}
+
+.task__completed {
+  .task__title {
+    text-decoration: line-through;
+  }
+  .task__icon {
+    color: green;
+  }
+}
+
+.task__incompleted {
+  .task__icon {
+    color: red;
+  }
+}
