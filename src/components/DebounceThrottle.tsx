@@ -1,21 +1,9 @@
-/**
- * Exercise: Debounce & Throttle
- *
- * Part 1: implement debounce and throttle from scratch (no libraries)
- * Part 2: use them in the component below
- *
- * To see this in the browser, add to App.tsx:
- *   import DebounceThrottle from './components/DebounceThrottle';
- *   and render <DebounceThrottle /> somewhere
- */
-
-// ─── Part 1: implement these two functions ────────────────────────────────────
+import { useEffect, useRef, useState } from "react";
 
 export function debounce<T extends (...args: unknown[]) => void>(
   fn: T,
   delay: number,
 ): (...args: Parameters<T>) => void {
-  // TODO: implement
   let timer: ReturnType<typeof setTimeout> | null = null;
   return (...args: Parameters<T>) => {
     clearTimeout(timer);
@@ -39,10 +27,6 @@ export function throttle<T extends (...args: unknown[]) => void>(
   };
 }
 
-// ─── Part 2: wire them into this component ────────────────────────────────────
-
-import { useEffect, useRef, useState } from "react";
-
 export default function DebounceThrottle() {
   const [query, setQuery] = useState("");
   const [keystrokeCount, setKeystrokeCount] = useState(0);
@@ -52,16 +36,12 @@ export default function DebounceThrottle() {
   const [rawScrollCount, setRawScrollCount] = useState(0);
   const [throttledScrollCount, setThrottledScrollCount] = useState(0);
 
-  // This simulates an API call — debounce it so it only fires
-  // after the user stops typing for 300ms
   const simulateApiCall = (value: string) => {
     console.log("API call:", value);
     setApiCallCount((c) => c + 1);
   };
 
-  // TODO: create debouncedApiCall using debounce(simulateApiCall, 300)
   const debouncedApiCall = useRef(debounce(simulateApiCall, 300));
-  // Important: create it once, not on every render (think about where to put it)
 
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const value = e.target.value;
@@ -71,8 +51,6 @@ export default function DebounceThrottle() {
   };
 
   useEffect(() => {
-    // TODO: replace rawScrollHandler with a throttled version (100ms)
-    // The throttled version should update scrollY and throttledScrollCount
     const throttledScrollHandler = throttle(() => {
       setScrollY(window.scrollY);
       setThrottledScrollCount((c) => c + 1);
