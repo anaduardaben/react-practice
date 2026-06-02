@@ -1,5 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 
+// Delays fn until delay ms have passed since the last call.
+// Each new call resets the timer, so fn only fires when activity stops.
 export function debounce<T extends (...args: unknown[]) => void>(
   fn: T,
   delay: number,
@@ -13,6 +15,8 @@ export function debounce<T extends (...args: unknown[]) => void>(
   };
 }
 
+// Limits fn to at most one call per limit ms.
+// Unlike debounce, it fires at regular intervals while activity is ongoing.
 export function throttle<T extends (...args: unknown[]) => void>(
   fn: T,
   limit: number,
